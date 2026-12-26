@@ -121,15 +121,19 @@ Latte|1 bardak, 300 ml|130|8|a
 Kola|1 kutu, 330 ml|139|0|a
 Meyve suyu|1 bardak|90|0|a
 Şalgam suyu|1 bardak|20|0|a`}).flatMap(([c,t])=>t.split('\n').map(l=>{const[n,u,k,p,t]=l.split('|');return{n,u,k:+k,p:+p,t,c}}));
+// Yağ (g), yukarıdaki sırayla. Karbonhidrat kalan kaloriden hesaplanır.
+'5 17 22 16 32 6.5 6 3.5 4.2 3.6 4.1 0 0 5 6 15 14 17 20 5 15 16 2.8 4 4.5 5 3.5 5 4 8 14 7 14 14 11.5 23 23 23 20 37 36 48 23 16 26 19 8 27 31 21 36 17 8 30 26 19 7 20 1.5 8 8.5 6 9 10 8 9 9 18 8 6 1.5 2 5.5 .2 8 21 10 .4 7 6 8 5 14 .4 .6 1 2.5 7 10 3.2 3.8 6.5 4 1.5 .3 .4 .2 .2 .2 .4 .4 0 0 3.2 15 12.5 15 13 9.5 1.4 10 10 7 23 6.5 0 0 5 0 .2 0'.split(' ').forEach((y,i)=>{const x=FOODS[i];x.yg=+y;x.kh=Math.max(0,Math.round((x.k-4*x.p-9*y)/4*10)/10)});
 const REG=['Göğüs','Sırt','Omuz','Ön kol','Arka kol','Bacak','Karın'];
+// id:ad:ekipman (s salon, d dambıl, y ekipmansız)
 const EXS=Object.entries({
-'Göğüs':'bench:Bench press,incdb:Incline dumbbell press,chestp:Chest press makinesi,pecdeck:Pec deck,pushup:Şınav',
-'Sırt':'latpd:Lat pulldown,cabrow:Seated cable row,lowrow:Low row makinesi,dbrow:Dumbbell row,pullup:Barfiks',
-'Omuz':'shp:Shoulder press,latr:Lateral raise,frr:Front raise,facep:Face pull,revfly:Reverse fly',
-'Ön kol':'bbcurl:Barbell curl,dbcurl:Dumbbell curl,hammer:Hammer curl,preach:Preacher curl,cabcurl:Kablo curl',
-'Arka kol':'pushd:Rope pushdown,ohtri:Overhead triceps,skull:Skull crusher,dips:Dips,cgb:Dar tutuş bench press',
-'Bacak':'squat:Squat,legp:Leg press,legc:Leg curl,lege:Leg extension,calf:Calf raise',
-'Karın':'plank:Plank (saniye),crunch:Crunch,legr:Leg raise,cabcr:Kablo crunch,deadb:Dead bug'}).flatMap(([r,t])=>t.split(',').map(x=>{const[id,n]=x.split(':');return{id,n,r}}));
+'Göğüs':'bench:Bench press:s,incdb:Incline dumbbell press:d,chestp:Chest press makinesi:s,pecdeck:Pec deck:s,pushup:Şınav:y,cabfly:Cable fly:s,incm:Incline press makinesi:s,decl:Decline press:s',
+'Sırt':'latpd:Lat pulldown:s,cabrow:Seated cable row:s,lowrow:Low row makinesi:s,dbrow:Dumbbell row:d,pullup:Barfiks:sy,tbar:T-bar row:s,bbrow:Barbell row:s,sapd:Straight arm pulldown:s,hyper:Hyperextension:s',
+'Omuz':'shp:Shoulder press:sd,latr:Lateral raise:d,frr:Front raise:d,facep:Face pull:s,revfly:Reverse fly:sd,arnold:Arnold press:d,cablat:Kablo lateral raise:s,shrug:Shrug:sd',
+'Ön kol':'bbcurl:Barbell curl:s,dbcurl:Dumbbell curl:d,hammer:Hammer curl:d,preach:Preacher curl:s,cabcurl:Kablo curl:s,conc:Konsantrasyon curl:d,inccurl:Incline dumbbell curl:d',
+'Arka kol':'pushd:Rope pushdown:s,ohtri:Overhead triceps:sd,skull:Skull crusher:sd,dips:Dips:sy,cgb:Dar tutuş bench press:s,kick:Kickback:d,sapush:Tek kol pushdown:s',
+'Bacak':'squat:Squat:sdy,legp:Leg press:s,legc:Leg curl:s,lege:Leg extension:s,calf:Calf raise:sdy,rdl:Romanian deadlift:sd,hipt:Hip thrust:sd,lunge:Lunge:dy,bulg:Bulgarian split squat:dy,abd:Abductor makinesi:s,add:Adductor makinesi:s',
+'Karın':'plank:Plank (saniye):y,crunch:Crunch:y,legr:Leg raise:y,cabcr:Kablo crunch:s,deadb:Dead bug:y,rtwist:Russian twist:dy,mclimb:Mountain climber:y,sidep:Side plank (saniye):y'}).flatMap(([r,t])=>t.split(',').map(x=>{const[id,n,e]=x.split(':');return{id,n,e,r}}));
 const TPL={3:[['Göğüs + Arka kol + Karın','bench incdb chestp pushd ohtri crunch'],['Sırt + Ön kol + Bacak','latpd cabrow dbrow bbcurl hammer legp legc'],['Tüm vücut','squat chestp cabrow shp latr plank']],
 4:[['Göğüs + Arka kol','bench incdb pecdeck pushd ohtri'],['Bacak + Karın','squat legp legc calf plank'],['Sırt + Ön kol','latpd cabrow dbrow bbcurl hammer'],['Omuz + Göğüs + Bacak','shp latr facep chestp lege crunch']]};
-const NEWS=[['1.0','25 Aralık 2026',['İlk sürüm: Bugün, Yemek, Spor ve Ölçüm ekranları','Türk yemekleri havuzu ve direkt kalori girişi','35 hareketlik havuzdan kendi programını kurma']]];
+const NEWS=[['1.1','26 Aralık 2026',['Salon, pilates, kardiyo ya da sadece takip: ekranın sana göre değişir','Su takibi','Yemeklerde karbonhidrat ve yağ','58 hareketlik havuz; salon, dambıl ve ekipmansız filtresi','Pilates, yoga, futbol, basketbol, voleybol ve tenis','Günü spor günü sayıp saymamak sana kalmış']],
+['1.0','25 Aralık 2026',['İlk sürüm: Bugün, Yemek, Spor ve Ölçüm ekranları','Türk yemekleri havuzu ve direkt kalori girişi','35 hareketlik havuzdan kendi programını kurma']]];
