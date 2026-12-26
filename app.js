@@ -275,5 +275,9 @@ const fresh=()=>{if(!S.p&&!S.intro){intro=0;draw()}else if(!demo&&!S.man){man=tr
 const boot=d=>{if(d?.ob){({tab,sel,pd,edit,ob,ed2}=d);sv=d.sv||'b';if(d.demo){demo=true;S=mkDemo()}}else if(V[location.hash.slice(1)])tab=location.hash.slice(1);draw();if(!d?.ob)fresh()},hot=window.claude?.hot;
 try{hot?.snapshot?.(()=>({tab,sel,pd,edit,ob,ed2,demo,sv}))}catch{}
 hot?.ready?hot.ready(boot):boot(hot?.data);
+// sayaç: yalnızca "+1" gönderir. Kimlik, çerez, kayıt ya da cihaz bilgisi yollanmaz; cihazda sadece son sayılan gün tutulur.
+const say=ilk=>{if(!location.hostname.endsWith('.github.io')||navigator.webdriver)return;const g=new Date(Date.now()+108e5).toISOString().slice(0,10),yolla=k=>fetch(`https://abacus.jasoncameron.dev/hit/zirve-defterim-web/${k}-${g}`,{mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'}).catch(()=>{});
+ let yeni=true;try{yeni=localStorage.getItem('zirve-sayac')!==g;localStorage.setItem('zirve-sayac',g)}catch{}if(ilk||yeni)yolla('giris');if(yeni)yolla('cihaz')};
+say(true);document.addEventListener('visibilitychange',()=>{if(!document.hidden)say(false)});
 if('serviceWorker'in navigator&&!window.claude&&/^(localhost|.*\.github\.io)$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
