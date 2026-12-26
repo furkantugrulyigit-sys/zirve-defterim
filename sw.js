@@ -1,5 +1,5 @@
 // Her yayında sürümü artır.
-const C='zirve-v2',A=['./','index.html','app.js','data.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png',...['dawn','day','dusk','night','yemek','spor','olcum'].map(x=>'img/'+x+'.webp')];
+const C='zirve-v3',A=['./','index.html','app.js','data.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png',...['dawn','day','dusk','night','yemek','spor','olcum'].map(x=>'img/'+x+'.webp')];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(A.map(x=>new Request(x,{cache:'reload'})))))});
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('zirve-')&&k!==C)await caches.delete(k);await self.clients.claim()})()));
 const put=(q,r)=>{if(r.ok||r.type==='opaque'){const k=r.clone();caches.open(C).then(c=>c.put(q,k)).catch(()=>{})}return r};
